@@ -28,8 +28,14 @@ export default function Hero() {
         body: JSON.stringify({ email: trimmed }),
       });
 
+      let data;
+      try {
+        data = await res.json();
+      } catch {
+        throw new Error("Something went wrong on the server.");
+      }
+
       if (!res.ok) {
-        const data = await res.json();
         throw new Error(data.error || "Something went wrong.");
       }
 
