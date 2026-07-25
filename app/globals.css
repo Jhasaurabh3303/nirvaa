@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── Design Tokens ── */
+@theme {
+  --color-accent: #7c6aef;
+  --color-accent-dark: #6b57e8;
+  --color-accent-light: #f0edfe;
+  --color-surface: #fafaf9;
+  --color-surface-raised: #ffffff;
+  --color-footer: #0f0f0f;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Base ── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+::selection {
+  background-color: #ddd6fe;
+  color: #1e1b4b;
+}
+
+/* ── Scrollbar ── */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #d4d4d4;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a3a3a3;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Focus Visible ── */
+*:focus-visible {
+  outline: 2px solid #7c6aef;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Prevent layout shift from scrollbar ── */
+html {
+  scrollbar-gutter: stable;
 }
